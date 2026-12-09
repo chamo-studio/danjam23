@@ -302,6 +302,17 @@ html[data-theme="dark"] .locknote{background:rgba(166,146,255,.10)}
 .locknote .len{margin:14px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)}
 .locknote.flash{animation:lockflash .9s ease 2}
 @keyframes lockflash{0%,100%{box-shadow:0 0 0 0 rgba(109,74,232,0)}50%{box-shadow:0 0 0 6px rgba(109,74,232,.22)}}
+/* ── 전 객실 완판(ROOMS_SOLD_OUT = true) 표시 ── */
+.so-badge{display:none;align-items:baseline;gap:8px;align-self:flex-start;margin:0 0 2px;padding:7px 14px;border-radius:99px;background:#B3261E;color:#fff;font-size:14px;font-weight:800;letter-spacing:.01em}
+.so-badge em{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.14em;opacity:.92}
+body.soldout .so-badge{display:inline-flex}
+body.soldout .room .ph img{filter:grayscale(.4) brightness(.94)}
+body.soldout .room .price b{opacity:.5}
+body.soldout .ptab .st{background:#B3261E;color:#fff}
+.so-banner{display:none;margin:22px 0 0;padding:16px 20px;border:1.5px solid #B3261E;border-radius:16px;background:rgba(179,38,30,.07);color:var(--ink);font-size:15.5px;font-weight:700;line-height:1.55}
+.so-banner b{display:block;font-size:18px;margin-bottom:4px;letter-spacing:-.01em}
+html[data-theme="dark"] .so-banner{background:rgba(255,140,130,.10)}
+body.soldout .so-banner{display:block}
 .priv{padding:8px 32px 32px;color:var(--muted);font-size:15px}
 .priv h4{color:var(--ink);margin:18px 0 6px}
 
@@ -513,24 +524,28 @@ html[data-theme="dark"] .locknote{background:rgba(166,146,255,.10)}
       <div class="kicker reveal">ROOMS</div>
       <h2 class="h2 reveal" data-i18n-html="rooms_t">머무는 사람에 맞춘<br><em>세 가지 객실</em></h2>
       <p class="lead reveal" data-i18n="rooms_s">전 객실 1박 170,000원 고정 요금입니다. 예약창에서 숙박 기간의 총 요금을 바로 확인하세요.</p>
+      <div class="so-banner" id="soBanner" role="status" aria-live="polite">
+        <b data-i18n="so_banner_t">전 객실 예약 마감 (완판)</b>
+        <span data-i18n="so_banner_s">현재 모든 객실이 예약 마감되었습니다. 취소·대기·직접 예약은 대표번호(02-2088-5843 / 010-3019-5858)로 문의해 주세요.</span>
+      </div>
       <div class="rooms">
         <article class="room reveal">
           <div class="ph"><img loading="lazy" src="images/twin-window.jpg" alt="트윈룸"></div>
-          <div class="tx"><h3 data-i18n="twin">트윈룸</h3><p class="d" data-i18n="twin_d">침대 2개, 큰 창으로 햇살이 드는 객실. 친구·가족 여행에 알맞아요.</p>
+          <div class="tx"><span class="so-badge"><b data-i18n="so_badge">예약 마감 (완판)</b><em>SOLD OUT</em></span><h3 data-i18n="twin">트윈룸</h3><p class="d" data-i18n="twin_d">침대 2개, 큰 창으로 햇살이 드는 객실. 친구·가족 여행에 알맞아요.</p>
             <div class="chips"><span class="chip" data-i18n="cap2">최대 2인</span><span class="chip">Wi-Fi</span><span class="chip" data-i18n="bath">전용 욕실</span></div>
             <div class="price"><b data-price="170000">₩170,000</b><span data-i18n="per_night">/ 1박</span></div>
             <button class="btn" data-open-booking data-room="twin" data-i18n="reserve">예약하기</button></div>
         </article>
         <article class="room reveal">
           <div class="ph"><img loading="lazy" src="images/double-bed.jpg" alt="더블룸"></div>
-          <div class="tx"><h3 data-i18n="double">더블룸</h3><p class="d" data-i18n="double_d">포근한 더블 침대와 TV가 있는 객실. 커플 여행에 알맞아요.</p>
+          <div class="tx"><span class="so-badge"><b data-i18n="so_badge">예약 마감 (완판)</b><em>SOLD OUT</em></span><h3 data-i18n="double">더블룸</h3><p class="d" data-i18n="double_d">포근한 더블 침대와 TV가 있는 객실. 커플 여행에 알맞아요.</p>
             <div class="chips"><span class="chip" data-i18n="cap2">최대 2인</span><span class="chip">Wi-Fi</span><span class="chip" data-i18n="bath">전용 욕실</span></div>
             <div class="price"><b data-price="170000">₩170,000</b><span data-i18n="per_night">/ 1박</span></div>
             <button class="btn" data-open-booking data-room="double" data-i18n="reserve">예약하기</button></div>
         </article>
         <article class="room reveal">
           <div class="ph"><img loading="lazy" src="images/single-room.jpg" alt="싱글룸"></div>
-          <div class="tx"><h3 data-i18n="single">싱글룸</h3><p class="d" data-i18n="single_d">혼자 조용히 쉬기 좋은 아늑한 객실. 알뜰한 1인 여행에 알맞아요.</p>
+          <div class="tx"><span class="so-badge"><b data-i18n="so_badge">예약 마감 (완판)</b><em>SOLD OUT</em></span><h3 data-i18n="single">싱글룸</h3><p class="d" data-i18n="single_d">혼자 조용히 쉬기 좋은 아늑한 객실. 알뜰한 1인 여행에 알맞아요.</p>
             <div class="chips"><span class="chip" data-i18n="cap1">1인</span><span class="chip">Wi-Fi</span><span class="chip" data-i18n="bath">전용 욕실</span></div>
             <div class="price"><b data-price="170000">₩170,000</b><span data-i18n="per_night">/ 1박</span></div>
             <button class="btn" data-open-booking data-room="single" data-i18n="reserve">예약하기</button></div>
@@ -550,19 +565,19 @@ html[data-theme="dark"] .locknote{background:rgba(166,146,255,.10)}
                 <td><b>트윈룸</b><span class="code">DJ23-TWIN · 침대 2개 · 전용 욕실 · Wi-Fi</span></td>
                 <td>2인</td>
                 <td><b data-price="170000">₩170,000</b><span class="code">부가세 포함</span></td>
-                <td><span class="st">판매 중</span></td>
+                <td><span class="st" data-so-status>판매 중</span></td>
               </tr>
               <tr>
                 <td><b>더블룸</b><span class="code">DJ23-DOUBLE · 더블 침대 1개 · TV · 전용 욕실 · Wi-Fi</span></td>
                 <td>2인</td>
                 <td><b data-price="170000">₩170,000</b><span class="code">부가세 포함</span></td>
-                <td><span class="st">판매 중</span></td>
+                <td><span class="st" data-so-status>판매 중</span></td>
               </tr>
               <tr>
                 <td><b>싱글룸</b><span class="code">DJ23-SINGLE · 싱글 침대 1개 · 전용 욕실 · Wi-Fi</span></td>
                 <td>1인</td>
                 <td><b data-price="170000">₩170,000</b><span class="code">부가세 포함</span></td>
-                <td><span class="st">판매 중</span></td>
+                <td><span class="st" data-so-status>판매 중</span></td>
               </tr>
             </tbody>
           </table>
@@ -774,6 +789,23 @@ html[data-theme="dark"] .locknote{background:rgba(166,146,255,.10)}
         <div class="msg" id="bkMsg"></div>
       </div>
     </form>
+  </div>
+</div>
+
+<!-- sold out modal (전 객실 완판 안내) -->
+<div class="modal" id="soModal" role="dialog" aria-modal="true" aria-labelledby="soTitle">
+  <div class="bg" data-close></div>
+  <div class="sheet">
+    <div class="sheet-h"><h3 id="soTitle" data-i18n="so_t">예약 마감 안내</h3><button class="x" data-close aria-label="Close">✕</button></div>
+    <div class="locknote" style="display:block;margin:22px 24px 28px">
+      <span class="lt" data-i18n="so_msg">현재 전 객실 예약 마감(완판) 상태입니다. 취소·대기·직접 예약은 대표번호(02-2088-5843 / 010-3019-5858)로 문의해 주세요.</span>
+      <span class="lsub" data-i18n="so_sub">온라인 예약·결제는 마감되었습니다. 아래 번호로 전화 주시면 취소·대기·직접 예약을 안내해 드립니다.</span>
+      <div class="ltel">
+        <a href="tel:+82220885843">02-2088-5843</a>
+        <a href="tel:+821030195858">010-3019-5858</a>
+      </div>
+      <p class="len">All rooms are sold out. Please call 02-2088-5843 or 010-3019-5858 for cancellations, the waiting list or a direct booking. · 全室満室（完売）です。02-2088-5843 までお電話ください。</p>
+    </div>
   </div>
 </div>
 
@@ -1023,6 +1055,14 @@ html[data-theme="dark"] .locknote{background:rgba(166,146,255,.10)}
      → 사장님이 PG 서류(등기부·법인인감·주주명부·영업신고증·보증보험)를 완비해
        심사에 들어가는 날, 이 한 줄만 false 로 바꿔 배포하면 결제창이 열립니다. */
   var PG_LIVE_LOCKED = true;
+  /* ── 전 객실 완판 스위치 ─────────────────────────────────
+     true  : 홈페이지 모든 객실 카드에 "예약 마감 (완판) / SOLD OUT" 배지가 붙고,
+             모든 예약 버튼이 "예약 마감 · 전화 문의"로 바뀌며, 누르면
+             대표번호(02-2088-5843 / 010-3019-5858) 안내창만 열립니다.
+             포트원 결제창은 절대 열리지 않습니다.
+     false : 아래 PG_LIVE_LOCKED 설정대로 평소 예약·결제 화면이 동작합니다.
+     → 취소분이 생겨 다시 판매를 시작할 날, 이 한 줄만 false 로 바꿔 배포하면 됩니다. */
+  var ROOMS_SOLD_OUT = true;
   /* ── PortOne V2 카드결제 설정 ────────────────────────────────
      현재는 포트원 테스트 채널로 연결돼 있습니다(실제 승인·정산 없음).
      실계약 채널키가 발급되면 storeId 는 그대로 두고
@@ -1236,6 +1276,38 @@ html[data-theme="dark"] .locknote{background:rgba(166,146,255,.10)}
   I.en.lock_msg="Online card payment is being prepared. Please call 02-2088-5843 / 010-3019-5858 to book.";
   I.ja.lock_msg="オンライン決済の準備中です。02-2088-5843 / 010-3019-5858 へお電話ください。";
   I.zh.lock_msg="在线支付正在准备中。请致电 02-2088-5843 / 010-3019-5858 预订。";
+  I.ko.so_badge="예약 마감 (완판)";
+  I.en.so_badge="Sold out";
+  I.ja.so_badge="満室（完売）";
+  I.zh.so_badge="预订已满（售罄）";
+  I.ko.so_status="예약 마감 (완판)";
+  I.en.so_status="Sold out";
+  I.ja.so_status="満室（完売）";
+  I.zh.so_status="已售罄";
+  I.ko.so_cta="예약 마감 · 전화 문의";
+  I.en.so_cta="Sold out · Call us";
+  I.ja.so_cta="満室・お電話ください";
+  I.zh.so_cta="已售罄 · 电话咨询";
+  I.ko.so_t="예약 마감 안내";
+  I.en.so_t="Sold out";
+  I.ja.so_t="満室のお知らせ";
+  I.zh.so_t="预订已满";
+  I.ko.so_msg="현재 전 객실 예약 마감(완판) 상태입니다. 취소·대기·직접 예약은 대표번호(02-2088-5843 / 010-3019-5858)로 문의해 주세요.";
+  I.en.so_msg="All rooms are currently sold out. For cancellations, the waiting list or a direct booking, please call 02-2088-5843 / 010-3019-5858.";
+  I.ja.so_msg="現在すべての客室が満室（完売）です。キャンセル・キャンセル待ち・直接予約は 02-2088-5843 / 010-3019-5858 までお電話ください。";
+  I.zh.so_msg="目前所有客房均已订满（售罄）。取消、候补或直接预订，请致电 02-2088-5843 / 010-3019-5858。";
+  I.ko.so_sub="온라인 예약·결제는 마감되었습니다. 아래 번호로 전화 주시면 취소·대기·직접 예약을 안내해 드립니다.";
+  I.en.so_sub="Online booking and payment are closed. Call the numbers below and we will help with cancellations, the waiting list or a direct booking.";
+  I.ja.so_sub="オンライン予約・決済は終了しました。下記番号までお電話ください。";
+  I.zh.so_sub="在线预订与支付已结束。请致电以下号码，我们将协助您取消、候补或直接预订。";
+  I.ko.so_banner_t="전 객실 예약 마감 (완판)";
+  I.en.so_banner_t="All rooms sold out";
+  I.ja.so_banner_t="全室満室（完売）";
+  I.zh.so_banner_t="全部客房已售罄";
+  I.ko.so_banner_s="현재 모든 객실이 예약 마감되었습니다. 취소·대기·직접 예약은 대표번호(02-2088-5843 / 010-3019-5858)로 문의해 주세요.";
+  I.en.so_banner_s="All rooms are fully booked. For cancellations, the waiting list or a direct booking, please call 02-2088-5843 / 010-3019-5858.";
+  I.ja.so_banner_s="現在すべての客室が満室です。キャンセル・キャンセル待ち・直接予約は 02-2088-5843 / 010-3019-5858 までお電話ください。";
+  I.zh.so_banner_s="目前所有客房已订满。取消、候补或直接预订，请致电 02-2088-5843 / 010-3019-5858。";
   I.ko.already_paid="이미 결제가 완료된 예약입니다. 날짜나 객실을 바꾸면 새 예약으로 진행됩니다.";
   I.en.already_paid="This booking has already been paid. Change the dates or room to start a new booking.";
   I.ja.already_paid="すでにお支払いが完了している予約です。日付や客室を変更すると新しい予約になります。";
@@ -1265,6 +1337,14 @@ html[data-theme="dark"] .locknote{background:rgba(166,146,255,.10)}
     applyLockNote();
     fillCC();renderTelHint();
     fillGuests();applyPrices();calc();
+    applySoldOut();
+  }
+  /* 전 객실 완판 — 배지·상태·버튼 문구를 한 번에 반영 (ROOMS_SOLD_OUT=false면 원래대로) */
+  function applySoldOut(){
+    document.body.classList.toggle('soldout',ROOMS_SOLD_OUT);
+    if(!ROOMS_SOLD_OUT)return;
+    $$('[data-open-booking]').forEach(function(b){b.textContent=t('so_cta')});
+    $$('[data-so-status]').forEach(function(e){e.textContent=t('so_status')});
   }
   function applyPrices(){
     $$('[data-price]').forEach(function(e){e.textContent=money(+e.getAttribute('data-price'))});
@@ -1460,6 +1540,7 @@ html[data-theme="dark"] .locknote{background:rgba(166,146,255,.10)}
   if($('#cc'))$('#cc').addEventListener('change',function(){renderTelHint()});
   if($('#ph'))$('#ph').addEventListener('input',function(){renderTelHint()});
   function openBooking(room){
+    if(ROOMS_SOLD_OUT){drawer(false);openM('#soModal');return}  /* 완판: 예약창 대신 전화 안내 */
     if(room){var r=$('input[name=room][value='+room+']');if(r)r.checked=true}
     if(!$('input[name=room]:checked'))$('input[name=room][value=twin]').checked=true;
     if(!ci.value){ci.value=iso(today);var d=new Date();d.setDate(d.getDate()+1);co.value=iso(d)}
@@ -1532,6 +1613,7 @@ html[data-theme="dark"] .locknote{background:rgba(166,146,255,.10)}
   /* PortOne V2 결제 연동 */
   function loadPortOne(){
     return new Promise(function(res,rej){
+      if(ROOMS_SOLD_OUT)return rej(new Error('soldout'));  /* 완판: 포트원 SDK 자체를 불러오지 않음 */
       if(window.PortOne)return res(window.PortOne);
       var s=document.createElement('script');
       s.src='https://cdn.portone.io/v2/browser-sdk.js';
@@ -1550,6 +1632,7 @@ html[data-theme="dark"] .locknote{background:rgba(166,146,255,.10)}
     return '단잠 23 '+t(p.room||last.room)+' '+n+t('n_unit')+((d1&&d2)?' ('+d1+'~'+d2+')':'');
   }
   function payAndSend(payload){
+    if(ROOMS_SOLD_OUT){openM('#soModal');return}
     if(PG_LIVE_LOCKED){showLockNotice();return}
     var ch=(cur==='KRW')?(PAY.channelKeyKR||PAY.channelKeyGlobal):(PAY.channelKeyGlobal||PAY.channelKeyKR);
     msg('...',false);
@@ -1616,6 +1699,7 @@ html[data-theme="dark"] .locknote{background:rgba(166,146,255,.10)}
   }
   $('#bkForm').addEventListener('submit',function(e){
     e.preventDefault();
+    if(ROOMS_SOLD_OUT){openM('#soModal');return}  /* 완판: 예약·결제 진행 불가 */
     if(PG_LIVE_LOCKED){showLockNotice();return}   /* PG 오픈 전: 결제창 대신 전화 예약 안내 */
     if(!nights())return msg(t('err_dates'),true);
     var tel=phoneE164();
