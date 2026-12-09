@@ -1330,9 +1330,11 @@ body.soldout .so-banner{display:block}
     $('#langSel').value=lang;$('#langSel2').value=lang;
     $('#bkSubmit').textContent = PG_LIVE_LOCKED ? t('lock_btn') : (PAY.enabled ? t('pay_now') : t('submit'));
     if($('#payFlowNote')){
-      $('#payFlowNote').textContent = PG_LIVE_LOCKED
+      $('#payFlowNote').textContent = ROOMS_SOLD_OUT
+        ? '· ' + t('so_banner_s')
+        : (PG_LIVE_LOCKED
         ? '· 현재 온라인 카드결제 오픈 준비 중입니다. 대표번호(02-2088-5843 / 010-3019-5858)로 전화하여 직접 예약 확정해 주세요.'
-        : '· 예약 화면에서 카드 결제가 바로 진행됩니다. 결제창에는 결제대행사 주식회사 포트원과 PG사가 표시됩니다.';
+        : '· 예약 화면에서 카드 결제가 바로 진행됩니다. 결제창에는 결제대행사 주식회사 포트원과 PG사가 표시됩니다.');
     }
     applyLockNote();
     fillCC();renderTelHint();
