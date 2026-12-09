@@ -292,6 +292,16 @@ html[data-theme="dark"] .st{background:rgba(166,146,255,.16);color:#C7BBFF}
 .sum .btn{width:100%;min-height:56px;font-size:17px;border-radius:12px}
 .msg{margin-top:12px;font-size:14px;font-weight:600;color:var(--brand);display:none}
 .msg.err{color:#D14343}
+.locknote{display:none;grid-column:1/-1;margin:0 0 6px;padding:20px 22px;border:1.5px solid var(--brand);border-radius:18px;background:rgba(109,74,232,.07)}
+html[data-theme="dark"] .locknote{background:rgba(166,146,255,.10)}
+.locknote .lt{display:block;font-size:18px;line-height:1.5;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.locknote .lsub{display:block;margin-top:4px;font-size:14px;font-weight:600;color:var(--muted)}
+.locknote .ltel{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.locknote .ltel a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border-radius:12px;background:var(--brand);color:var(--brand-ink);font-weight:800;font-size:18px;text-decoration:none;letter-spacing:.01em}
+.locknote .ltel a:hover{opacity:.92}
+.locknote .len{margin:14px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)}
+.locknote.flash{animation:lockflash .9s ease 2}
+@keyframes lockflash{0%,100%{box-shadow:0 0 0 0 rgba(109,74,232,0)}50%{box-shadow:0 0 0 6px rgba(109,74,232,.22)}}
 .priv{padding:8px 32px 32px;color:var(--muted);font-size:15px}
 .priv h4{color:var(--ink);margin:18px 0 6px}
 
@@ -719,6 +729,15 @@ html[data-theme="dark"] .st{background:rgba(166,146,255,.16);color:#C7BBFF}
   <div class="sheet">
     <div class="sheet-h"><h3 id="bkTitle" data-i18n="bk_t">실시간 예약</h3><button class="x" data-close aria-label="Close">✕</button></div>
     <form class="bk" id="bkForm" novalidate>
+      <div class="locknote" id="bkLock" role="status" aria-live="polite">
+        <span class="lt">현재 온라인 카드결제 오픈 준비 중입니다. 대표번호(02-2088-5843 / 010-3019-5858)로 전화하여 직접 예약 확정해 주세요.</span>
+        <span class="lsub">현재 온라인 예약·결제는 잠시 닫혀 있습니다. 아래 번호로 전화 주시면 바로 확인해 드립니다.</span>
+        <div class="ltel">
+          <a href="tel:+82220885843">02-2088-5843</a>
+          <a href="tel:+821030195858">010-3019-5858</a>
+        </div>
+        <p class="len">Online card payment is being prepared. Please call 02-2088-5843 or 010-3019-5858 to confirm your booking. · カード決済の準備中のため、02-2088-5843 までお電話ください。</p>
+      </div>
       <div>
         <div class="two">
           <div class="fld"><label for="ci" data-i18n="checkin">체크인</label><input type="date" id="ci" required></div>
@@ -991,7 +1010,19 @@ html[data-theme="dark"] .st{background:rgba(166,146,255,.16);color:#C7BBFF}
 <script>
 (function(){
   document.documentElement.classList.add('js');
-  var WEBHOOK_URL = ""; /* 구글 시트 Apps Script 웹훅 URL을 여기에 입력 */
+  /* 예약 접수 웹훅 — 구글 시트 「카모 스튜디오 B2B 사업 관리 (1호 단잠 23)」
+     (14JOy5hA2KnQhomK91jQR1fju9y-kBZ6STQkoWjL7WDs) 의 Apps Script 웹 앱 URL 을 넣습니다.
+     배포 방법: 시트 → 확장 프로그램 → Apps Script → Code.gs 붙여넣기 →
+     배포 → 새 배포 → 유형 [웹 앱] → 실행 대상 [나] → 액세스 권한 [모든 사용자] → 배포 후 나온 URL 을 아래에 붙여넣기.
+     비어 있으면 예약은 손님 브라우저(localStorage)에만 남고 사장님·시트로 전달되지 않습니다. */
+  var WEBHOOK_URL = "";
+  /* ── 결제창 잠금 스위치 (PG 오픈 전 필수) ─────────────────────
+     true  : 결제 버튼을 눌러도 포트원 결제창이 열리지 않고, 예약창에
+             "온라인 카드결제 오픈 준비 중 · 대표번호로 전화 예약" 안내만 표시됩니다.
+     false : 아래 PAY 설정으로 포트원 결제창이 정상 오픈됩니다.
+     → 사장님이 PG 서류(등기부·법인인감·주주명부·영업신고증·보증보험)를 완비해
+       심사에 들어가는 날, 이 한 줄만 false 로 바꿔 배포하면 결제창이 열립니다. */
+  var PG_LIVE_LOCKED = true;
   /* ── PortOne V2 카드결제 설정 ────────────────────────────────
      현재는 포트원 테스트 채널로 연결돼 있습니다(실제 승인·정산 없음).
      실계약 채널키가 발급되면 storeId 는 그대로 두고
@@ -1197,6 +1228,14 @@ html[data-theme="dark"] .st{background:rgba(166,146,255,.16);color:#C7BBFF}
   I.ja.pay_fail="お支払いは完了していません。";
   I.zh.pay_ok="支付已完成。我们将尽快确认您的预订并与您联系。";
   I.zh.pay_fail="支付未完成。";
+  I.ko.lock_btn="전화로 예약 확정";
+  I.en.lock_btn="Confirm by phone";
+  I.ja.lock_btn="電話で予約";
+  I.zh.lock_btn="电话预订";
+  I.ko.lock_msg="현재 온라인 카드결제 오픈 준비 중입니다. 대표번호(02-2088-5843 / 010-3019-5858)로 전화해 주세요.";
+  I.en.lock_msg="Online card payment is being prepared. Please call 02-2088-5843 / 010-3019-5858 to book.";
+  I.ja.lock_msg="オンライン決済の準備中です。02-2088-5843 / 010-3019-5858 へお電話ください。";
+  I.zh.lock_msg="在线支付正在准备中。请致电 02-2088-5843 / 010-3019-5858 预订。";
   I.ko.already_paid="이미 결제가 완료된 예약입니다. 날짜나 객실을 바꾸면 새 예약으로 진행됩니다.";
   I.en.already_paid="This booking has already been paid. Change the dates or room to start a new booking.";
   I.ja.already_paid="すでにお支払いが完了している予約です。日付や客室を変更すると新しい予約になります。";
@@ -1217,8 +1256,13 @@ html[data-theme="dark"] .st{background:rgba(166,146,255,.16);color:#C7BBFF}
     $$('[data-i18n]').forEach(function(e){e.textContent=t(e.getAttribute('data-i18n'))});
     $$('[data-i18n-html]').forEach(function(e){e.innerHTML=t(e.getAttribute('data-i18n-html'))});
     $('#langSel').value=lang;$('#langSel2').value=lang;
-    $('#bkSubmit').textContent = PAY.enabled ? t('pay_now') : t('submit');
-    if(PAY.enabled && $('#payFlowNote'))$('#payFlowNote').textContent='· 예약 화면에서 카드 결제가 바로 진행됩니다. 결제창에는 결제대행사 주식회사 포트원과 PG사가 표시됩니다.';
+    $('#bkSubmit').textContent = PG_LIVE_LOCKED ? t('lock_btn') : (PAY.enabled ? t('pay_now') : t('submit'));
+    if($('#payFlowNote')){
+      $('#payFlowNote').textContent = PG_LIVE_LOCKED
+        ? '· 현재 온라인 카드결제 오픈 준비 중입니다. 대표번호(02-2088-5843 / 010-3019-5858)로 전화하여 직접 예약 확정해 주세요.'
+        : '· 예약 화면에서 카드 결제가 바로 진행됩니다. 결제창에는 결제대행사 주식회사 포트원과 PG사가 표시됩니다.';
+    }
+    applyLockNote();
     fillCC();renderTelHint();
     fillGuests();applyPrices();calc();
   }
@@ -1420,7 +1464,21 @@ html[data-theme="dark"] .st{background:rgba(166,146,255,.16);color:#C7BBFF}
     if(!$('input[name=room]:checked'))$('input[name=room][value=twin]').checked=true;
     if(!ci.value){ci.value=iso(today);var d=new Date();d.setDate(d.getDate()+1);co.value=iso(d)}
     $('#bkMsg').style.display='none';
-    drawer(false);calc();openM('#bkModal');
+    drawer(false);calc();applyLockNote();openM('#bkModal');
+  }
+  /* 예약창 잠금 안내 — PG 서류 완비 전에는 결제창 대신 대표번호 안내만 표시 */
+  function applyLockNote(){
+    var n=$('#bkLock');
+    if(n)n.style.display=PG_LIVE_LOCKED?'block':'none';
+  }
+  function showLockNotice(){
+    var n=$('#bkLock');
+    if(n){
+      n.style.display='block';
+      try{n.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){try{n.scrollIntoView()}catch(x){}}
+      n.classList.remove('flash');void n.offsetWidth;n.classList.add('flash');
+    }
+    msg(t('lock_msg'),true);
   }
   $$('[data-open-booking]').forEach(function(b){b.addEventListener('click',function(){openBooking(b.getAttribute('data-room'))})});
   function msg(txt,err){var m=$('#bkMsg');m.textContent=txt;m.className='msg'+(err?' err':'');m.style.display='block'}
@@ -1486,7 +1544,13 @@ html[data-theme="dark"] .st{background:rgba(166,146,255,.16);color:#C7BBFF}
     var d=new Date();
     return 'dj23-'+d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'-'+Math.random().toString(36).slice(2,10);
   }
+  /* 주문명: 단잠 23 {객실} {n}박 (체크인~체크아웃) — 포트원·정산 내역에 숙박 날짜가 남도록 */
+  function orderNameFor(p){
+    var d1=p.checkin||ci.value,d2=p.checkout||co.value,n=(p.nights||nights());
+    return '단잠 23 '+t(p.room||last.room)+' '+n+t('n_unit')+((d1&&d2)?' ('+d1+'~'+d2+')':'');
+  }
   function payAndSend(payload){
+    if(PG_LIVE_LOCKED){showLockNotice();return}
     var ch=(cur==='KRW')?(PAY.channelKeyKR||PAY.channelKeyGlobal):(PAY.channelKeyGlobal||PAY.channelKeyKR);
     msg('...',false);
     savePending(payload);
@@ -1495,7 +1559,7 @@ html[data-theme="dark"] .st{background:rgba(166,146,255,.16);color:#C7BBFF}
         storeId:PAY.storeId,
         channelKey:ch,
         paymentId:newPaymentId(),
-        orderName:'단잠 23 '+t(last.room)+' '+last.nights+t('n_unit'),
+        orderName:orderNameFor(payload),
         totalAmount:last.total,
         currency:'CURRENCY_KRW',
         payMethod:'CARD',
@@ -1552,6 +1616,7 @@ html[data-theme="dark"] .st{background:rgba(166,146,255,.16);color:#C7BBFF}
   }
   $('#bkForm').addEventListener('submit',function(e){
     e.preventDefault();
+    if(PG_LIVE_LOCKED){showLockNotice();return}   /* PG 오픈 전: 결제창 대신 전화 예약 안내 */
     if(!nights())return msg(t('err_dates'),true);
     var tel=phoneE164();
     if(!$('#nm').value.trim()||tel.national.length<6||!/\S+@\S+\.\S+/.test($('#em').value))return msg(t('err_form'),true);
